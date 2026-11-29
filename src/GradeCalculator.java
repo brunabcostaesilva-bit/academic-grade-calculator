@@ -67,6 +67,25 @@ public class GradeCalculator {
         return totalPoints / totalWeight;
     }
 
- }    
+    public double calculateRequiredGrade(double targetGrade) {
+        double totalPoints = 0;
+        double totalWeight = 0;
+
+        for (int i = 0; i < grades.size(); i++) {
+            Grade grade = grades.get(i);
+
+            totalPoints += grade.getScore() * grade.getWeight();
+            totalWeight += grade.getWeight();
+        }
+
+        double remainingWeight = 100 - totalWeight;
+
+        if (remainingWeight <= 0) {
+            return -1; 
+        }
+
+        return (targetGrade * 100 - totalPoints) / remainingWeight;
+    }
+}
 
 

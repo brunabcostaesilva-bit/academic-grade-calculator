@@ -18,12 +18,13 @@ public class Main {
         IO.println("================================"); 
 
         // Display the menu until the user chooses to exit.
-        while (choice != 4) {
+        while (choice != 5) {
             IO.println();
             IO.println("1. Add a grade");
             IO.println("2. View all grades");
             IO.println("3. Calculate current average");
-            IO.println("4. Exit");
+            IO.println("4. Calculate required exam grade");
+            IO.println("5. Exit");
             IO.println();
             IO.println("Choose an option:");
             
@@ -58,7 +59,6 @@ public class Main {
                         IO.println("Weight must be greater than 0 and at most 100");
                         continue;
                     }
-
                     // Create and add the grade to the calculator.
                     Grade grade = new Grade(name, score, weight);
                     calculator.addGrade(grade);
@@ -72,6 +72,28 @@ public class Main {
                     IO.println("Current average: " + calculator.calculateAverage());
     
                 } else if (choice == 4) {
+                    IO.println("Enter your desired final course grade (0-100):");
+                    double targetGrade = Double.parseDouble(IO.readln());
+
+                    if (targetGrade < 0 || targetGrade > 100) {
+                        IO.println("Target grade must be between 0 and 100.");
+                        continue; 
+                    }
+
+                    double requiredGrade = calculator.calculateRequiredGrade(targetGrade);
+
+                    if (requiredGrade == -1) {
+                        IO.println("No remaining course weight");
+                    } else if (requiredGrade > 100) {
+                        IO.println("Your target grade is not achievable with the remaining assessments.");
+                    } else if (requiredGrade <= 0) {
+                        IO.println("You have already achieved your target grade.");
+                    } else {
+                        IO.println("You need " + requiredGrade + "% on the remaining assesments.");
+                    }
+
+                
+                } else if (choice == 5) {
                     IO.println("Goodbye!");
 
                 } else {
