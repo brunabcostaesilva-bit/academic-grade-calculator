@@ -28,7 +28,7 @@ public class Main {
             IO.println();
             IO.println("Choose an option:");
             
-            // Handle invalid numerical input.
+            // Converts the menu selection to an integer so invalid input can be handled.
             try { 
                 
                 choice = Integer.parseInt(IO.readln());
@@ -59,6 +59,12 @@ public class Main {
                         IO.println("Weight must be greater than 0 and at most 100");
                         continue;
                     }
+
+                    // Prevents adding a grade if its weight would make the total course weight exceed 100%.
+                    if (calculator.calculateTotalWeight() + weight > 100) {
+                        IO.println("Total assignment weight cannot exceed 100%");
+                        continue;
+                    }
                     // Create and add the grade to the calculator.
                     Grade grade = new Grade(name, score, weight);
                     calculator.addGrade(grade);
@@ -80,6 +86,7 @@ public class Main {
                         continue; 
                     }
 
+                    // Calculates the exam score needed to reach the student's target final grade.
                     double requiredGrade = calculator.calculateRequiredGrade(targetGrade);
 
                     if (requiredGrade == -1) {
@@ -89,7 +96,7 @@ public class Main {
                     } else if (requiredGrade <= 0) {
                         IO.println("You have already achieved your target grade.");
                     } else {
-                        IO.println("You need " + requiredGrade + "% on the remaining assesments.");
+                        IO.println("You need " + requiredGrade + "% on the remaining assessments.");
                     }
 
                 

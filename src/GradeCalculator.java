@@ -14,7 +14,6 @@ public class GradeCalculator {
     /**
      * Creates an empty grade calculator.
      */
-
     public GradeCalculator() {
         grades = new ArrayList<Grade>();
     }
@@ -67,6 +66,12 @@ public class GradeCalculator {
         return totalPoints / totalWeight;
     }
 
+    /**
+     * Determines the score needed on remaining assessments to reach a target
+     * final course grade.
+     *
+     * @return required score, or -1 if no course weight remains
+     */
     public double calculateRequiredGrade(double targetGrade) {
         double totalPoints = 0;
         double totalWeight = 0;
@@ -86,6 +91,22 @@ public class GradeCalculator {
 
         return (targetGrade * 100 - totalPoints) / remainingWeight;
     }
+
+    /**
+     * Calculates the combined weight of all grades entered so far.
+     * This helps ensure that assignment weights do not exceed 100%.
+     *
+     * @return total weight of all entered grades
+     */
+    public double calculateTotalWeight() {
+        double totalWeight = 0;
+
+        for (int i = 0; i < grades.size(); i++) {
+            totalWeight += grades.get(i).getWeight();
+        }
+
+        return totalWeight;
+     }
 }
 
 
