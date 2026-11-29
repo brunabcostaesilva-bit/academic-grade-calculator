@@ -1,4 +1,4 @@
-import java.util.ArrayList
+import java.util.ArrayList;
 
 /** 
  * Manages student grades and calculates averages.
