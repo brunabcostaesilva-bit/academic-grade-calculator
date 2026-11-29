@@ -18,13 +18,15 @@ public class Main {
         IO.println("================================"); 
 
         // Display the menu until the user chooses to exit.
-        while (choice != 5) {
+        while (choice != 7) {
             IO.println();
             IO.println("1. Add a grade");
             IO.println("2. View all grades");
             IO.println("3. Calculate current average");
             IO.println("4. Calculate required exam grade");
-            IO.println("5. Exit");
+            IO.println("5. Save Grades");
+            IO.println("6. Load Grades");
+            IO.println("7. Exit");
             IO.println();
             IO.println("Choose an option:");
             
@@ -101,6 +103,27 @@ public class Main {
 
                 
                 } else if (choice == 5) {
+                    IO.println("Enter filename to save grades (for example, grades.txt):");
+                    String fileName = IO.readln();
+                    
+                    if (fileName.trim().isEmpty()) {
+                        IO.println("Filename cannot be empty");
+                        continue;
+                    }
+                    calculator.saveGrades(fileName);
+
+                } else if (choice == 6) {
+                    IO.println("Enter filename to load grades (for example, grades.txt):");
+                    String fileName = IO.readln();
+
+                    if (fileName.trim().isEmpty()) {
+                        IO.println("Filename cannot be empty.");
+                        continue;
+                    }
+
+                    calculator.loadGrades(fileName);
+
+                } else if (choice == 7) {
                     IO.println("Goodbye!");
 
                 } else {

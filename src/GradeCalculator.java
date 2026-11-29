@@ -1,4 +1,8 @@
 import java.util.ArrayList;
+import java.io.PrintWriter;
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
 
 /** 
  * Manages student grades and calculates averages.
@@ -106,6 +110,55 @@ public class GradeCalculator {
         }
 
         return totalWeight;
+     }
+
+    /**
+     * Saves all entered grades to a file chosen by the user.
+     */
+     public void saveGrades(String fileName) {
+        try {
+            PrintWriter pw = new PrintWriter(fileName);
+
+            for (int i = 0; i < grades.size(); i++) {
+                Grade grade = grades.get(i);
+
+                pw.println(grade.getName() 
+                    + "|" + grade.getScore() 
+                    + "|" + grade.getWeight());
+            }
+
+            pw.close();
+            IO.println("Grades saved successfully!");
+        } catch (IOException e) {
+            IO.println("Error saving grades. Check the filename.");
+        }
+     }
+
+     /**
+     * Loads previously saved grades from a file chosen by the user.
+     */
+     public void loadGrades(String fileName) {
+        try {
+            BufferedReader br = new BufferedReader(new FileReader(fileName));
+            grades.clear();
+            String line;
+
+            while ((line = br.readLine()) != null) {
+                String[] input = line.split("\\|");
+                String name = input[0];
+                double score = Double.parseDouble(input[1]);
+                double weight = Double.parseDouble(input[2]);
+                
+                Grade grade = new Grade(name, score, weight);
+                grades.add(grade);
+            }
+
+            br.close();
+            IO.println("Grades loaded successfully!");
+
+        } catch (IOException e) {
+            IO.println("Error loading grades. Check the filename");
+        }
      }
 }
 
