@@ -74,13 +74,14 @@ academic-grade-calculator/
 
 ### Running the Application
 
-1. Clone the repository:
+1. Clone the repository on the terminal:
 
 ```bash
 git clone https://github.com/brunabcostaesilva-bit/academic-grade-calculator.git
 ```
 
 2. Open the project folder in Visual Studio Code.
+Note: If VS Code opens the project in Restricted Mode, select Trust this folder to enable Java support and run the application.
 3. Open `src/Main.java`.
 4. Click **Run** to start the application.
 5. Follow the instructions displayed in the terminal.
