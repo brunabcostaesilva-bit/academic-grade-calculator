@@ -130,4 +130,4 @@ You need 80.0% on the remaining assessments.
 
 A video walkthrough demonstrating the application and explaining its implementation will be added here.
 
-**Video:** (LINK)
+**Video:** https://www.youtube.com/watch?v=wcwOI7wdVpI
