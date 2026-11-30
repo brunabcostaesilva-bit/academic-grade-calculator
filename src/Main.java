@@ -30,17 +30,22 @@ public class Main {
             IO.println();
             IO.println("Choose an option:");
             
-            // Converts the menu selection to an integer so invalid input can be handled.
+            // Convert the menu selection to an integer so invalid input can be handled.
             try { 
                 
                 choice = Integer.parseInt(IO.readln());
 
                 if (choice == 1) {
                     IO.println("Enter assignment name:");
-                    String name = IO.readln();
+                    String name = IO.readln().trim();
 
-                    if (name.trim().isEmpty()) {
+                    if (name.isEmpty()) {
                         IO.println("Assignment name cannot be empty");
+                        continue;
+                    }
+
+                    if (name.contains("|")) {
+                        IO.println("Assignment name cannot contain |.");
                         continue;
                     }
 
@@ -48,7 +53,8 @@ public class Main {
                     double score = Double.parseDouble(IO.readln());
                     
                     // Validate the grade before adding it.
-                    if (score < 0 || score > 100) {
+                    if (Double.isNaN(score) || Double.isInfinite(score) 
+                        || score < 0 || score > 100) {
                         IO.println("Grade must be between 0 and 100");
                         continue;
                     }
@@ -57,12 +63,12 @@ public class Main {
                     double weight = Double.parseDouble(IO.readln());
                     
                     // Validate the assignment weight.
-                    if (weight <= 0 || weight > 100) {
+                    if (Double.isNaN(weight) || Double.isInfinite(weight) || weight <= 0 || weight > 100) {
                         IO.println("Weight must be greater than 0 and at most 100");
                         continue;
                     }
 
-                    // Prevents adding a grade if its weight would make the total course weight exceed 100%.
+                    // Prevent adding a grade if its weight would make the total course weight exceed 100%.
                     if (calculator.calculateTotalWeight() + weight > 100) {
                         IO.println("Total assignment weight cannot exceed 100%");
                         continue;
@@ -83,12 +89,12 @@ public class Main {
                     IO.println("Enter your desired final course grade (0-100):");
                     double targetGrade = Double.parseDouble(IO.readln());
 
-                    if (targetGrade < 0 || targetGrade > 100) {
+                    if (Double.isNaN(targetGrade) || Double.isInfinite(targetGrade) || targetGrade < 0 || targetGrade > 100) {
                         IO.println("Target grade must be between 0 and 100.");
                         continue; 
                     }
 
-                    // Calculates the exam score needed to reach the student's target final grade.
+                    // Calculate the exam score needed to reach the student's target final grade.
                     double requiredGrade = calculator.calculateRequiredGrade(targetGrade);
 
                     if (requiredGrade == -1) {
@@ -104,9 +110,9 @@ public class Main {
                 
                 } else if (choice == 5) {
                     IO.println("Enter filename to save grades (for example, grades.txt):");
-                    String fileName = IO.readln();
+                    String fileName = IO.readln().trim();
                     
-                    if (fileName.trim().isEmpty()) {
+                    if (fileName.isEmpty()) {
                         IO.println("Filename cannot be empty");
                         continue;
                     }
@@ -114,9 +120,9 @@ public class Main {
 
                 } else if (choice == 6) {
                     IO.println("Enter filename to load grades (for example, grades.txt):");
-                    String fileName = IO.readln();
+                    String fileName = IO.readln().trim();
 
-                    if (fileName.trim().isEmpty()) {
+                    if (fileName.isEmpty()) {
                         IO.println("Filename cannot be empty.");
                         continue;
                     }

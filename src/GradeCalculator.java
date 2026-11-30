@@ -74,7 +74,7 @@ public class GradeCalculator {
      * Determines the score needed on remaining assessments to reach a target
      * final course grade.
      *
-     * @return required score, or -1 if no course weight remains
+     * @return required score, or -1 if no course weight remains.
      */
     public double calculateRequiredGrade(double targetGrade) {
         double totalPoints = 0;
@@ -100,7 +100,7 @@ public class GradeCalculator {
      * Calculates the combined weight of all grades entered so far.
      * This helps ensure that assignment weights do not exceed 100%.
      *
-     * @return total weight of all entered grades
+     * @return total weight of all entered grades.
      */
     public double calculateTotalWeight() {
         double totalWeight = 0;
@@ -116,8 +116,7 @@ public class GradeCalculator {
      * Saves all entered grades to a file chosen by the user.
      */
      public void saveGrades(String fileName) {
-        try {
-            PrintWriter pw = new PrintWriter(fileName);
+        try (PrintWriter pw = new PrintWriter(fileName)) {
 
             for (int i = 0; i < grades.size(); i++) {
                 Grade grade = grades.get(i);
@@ -127,8 +126,12 @@ public class GradeCalculator {
                     + "|" + grade.getWeight());
             }
 
-            pw.close();
-            IO.println("Grades saved successfully!");
+            if (pw.checkError()) {
+                IO.println("Error saving grades.");
+            } else {
+                IO.println("Grades saved successfully!");
+            }
+
         } catch (IOException e) {
             IO.println("Error saving grades. Check the filename.");
         }
@@ -138,27 +141,56 @@ public class GradeCalculator {
      * Loads previously saved grades from a file chosen by the user.
      */
      public void loadGrades(String fileName) {
-        try {
-            BufferedReader br = new BufferedReader(new FileReader(fileName));
-            grades.clear();
+        ArrayList<Grade> loadedGrades = new ArrayList<Grade>();
+        double totalWeight = 0;
+
+        try (BufferedReader br = new BufferedReader(new FileReader(fileName))) {
             String line;
 
             while ((line = br.readLine()) != null) {
-                String[] input = line.split("\\|");
-                String name = input[0];
+                String[] input = line.split("\\|", -1);
+
+                if (input.length != 3 || input[0].trim().isEmpty()) {
+                    throw new IOException("Invalid file format.");    
+                }
+
+                String name = input[0].trim();
                 double score = Double.parseDouble(input[1]);
                 double weight = Double.parseDouble(input[2]);
+
+                if (Double.isNaN(score) || Double.isInfinite(score) 
+                    || score < 0 || score > 100) {
+                    throw new IOException("Invalid grade in file.");
+                }
+
+                if (Double.isNaN(weight) || Double.isInfinite(weight) 
+                    || weight <= 0 || weight > 100) {
+                    throw new IOException("Invalid weight in file.");
+                }
+
+                totalWeight += weight;
+
+                if (totalWeight > 100) {
+                    throw new IOException("Total weight exceeds 100%.");
+                }
                 
                 Grade grade = new Grade(name, score, weight);
-                grades.add(grade);
+                loadedGrades.add(grade);
             }
 
-            br.close();
-            IO.println("Grades loaded successfully!");
 
         } catch (IOException e) {
-            IO.println("Error loading grades. Check the filename");
+            IO.println("Error loading grades. Check the file.");
+            return;
+        } catch (NumberFormatException e) {
+            IO.println("Error loading grades. Check the file for invalid numbers.");
+            return;
         }
+
+        grades.clear();
+        grades.addAll(loadedGrades);
+
+        IO.println("Grades loaded successfully!");
      }
 }
 
